@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many SPF lookups does include:intuit.com use? (Intuit / QuickBooks)</title><meta name="description" content="include:intuit.com (Intuit / QuickBooks) costs 11 of the 10 SPF DNS lookups, measured 2026-11-29. Nested includes, the full record, and cheaper alternatives."><link rel="canonical" href="https://truone01.github.io/spf-lookup-check/includes/intuit.html">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#1d1d1f;background:#fff}code,pre{font:14px ui-monospace,monospace;background:#f3f3f5;border-radius:4px}pre{padding:12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:1px 4px;overflow-wrap:anywhere}a{color:#0a58ca}nav,footer{font-size:15px;color:#555}aside{border-left:3px solid #0a58ca;padding:4px 14px;background:#f5f8ff}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;font-size:15px}td:last-child,th:last-child{text-align:right}@media (prefers-color-scheme:dark){body{background:#111;color:#eee}code,pre{background:#222}a{color:#7ab0ff}aside{background:#18202e}nav,footer{color:#aaa}td,th{border-color:#333}}</style></head><body>
+<nav><a href="https://truone01.github.io/spf-lookup-check/">SPF lookup limit guides</a> · <a href="https://truone01.github.io/spf-lookup-check/includes/">SPF include costs</a> · <a href="https://github.com/truone01/spf-lookup-check">Free SPF checker on GitHub</a></nav>
+<main><h1>How many SPF lookups does <code>include:intuit.com</code> use?</h1>
+<p><strong>11.</strong> One for the include itself, plus 10 inside Intuit / QuickBooks's record (<code>intuit.com</code>).</p>
+<p><strong>That is over the limit of 10 by itself.</strong> Any SPF record that contains <code>include:intuit.com</code> fails with <code>permerror</code>, whatever else is in it.</p>
+<h2>Other Intuit / QuickBooks includes, measured the same day</h2>
+<table><tr><th>Include</th><th>Lookups it costs</th></tr>
+<tr><td><code>include:intuit.com</code></td><td>11</td></tr>
+<tr><td><code>include:mail.intuit.com</code></td><td>2</td></tr>
+<tr><td><code>include:notifications.intuit.com</code></td><td>1</td></tr></table>
+<p>If the mail you send through Intuit / QuickBooks really leaves from the servers covered by a narrower include, the narrower one costs less. Check the provider's own setup instructions for your account before you swap one for the other.</p>
+<h2>Where the lookups come from</h2>
+<pre>v=spf1 include:_spf1.intuit.com include:_spf3.intuit.com include:mktomail.com include:_spf.salesforce.com include:_spf.centercode.com ip4:208.74.204.0/22 ip4:69.20.83.154 ip4:166.78.224.177 ip4:96.43.144.65/28 ip4:96.43.148.65/28 ip4:96.43.151.70/28 -all</pre>
+<table><tr><th>Nested include</th><th>Lookups it costs</th></tr>
+<tr><td><code>include:_spf1.intuit.com</code></td><td>5</td></tr>
+<tr><td><code>include:_spf3.intuit.com</code></td><td>1</td></tr>
+<tr><td><code>include:mktomail.com</code></td><td>1</td></tr>
+<tr><td><code>include:_spf.salesforce.com</code></td><td>2</td></tr>
+<tr><td><code>include:_spf.centercode.com</code></td><td>1</td></tr></table>
+<h2>Check your whole record</h2>
+<pre>curl -O https://raw.githubusercontent.com/truone01/spf-lookup-check/main/spf-check.mjs
+node spf-check.mjs yourdomain.com</pre>
+<p>Or use the <a href="https://spftrim.2-29-18-178.sslip.io/spf-lookup-checker?ref=ghpages-include-intuit">online SPF lookup checker</a>. Over the limit? Read <a href="https://truone01.github.io/spf-lookup-check/spf-too-many-dns-lookups.html">how to find the cause and fix it</a>.</p>
+<aside><p>Manage SPF for many client domains on Cloudflare? SPFTrim (in development, not available yet) will keep them flattened and re-check the provider records automatically. <a href="https://spftrim.2-29-18-178.sslip.io/?ref=ghpages-include-intuit">See the price and join the waitlist</a>.</p></aside></main>
+<footer><p>Measured 2026-11-29 with the free <a href="https://github.com/truone01/spf-lookup-check">spf-lookup-check</a> script. Providers change their records; run the checker for today's numbers. Not affiliated with any email or DNS provider.</p></footer>
+</body></html>
