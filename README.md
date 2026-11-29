@@ -26,7 +26,7 @@ Warnings:
 ```
 (Real output, 26 November 2026. github.com sits exactly at the limit: one more include and its SPF fails.)
 
-Prefer the browser? Use the [online SPF lookup checker](https://spftrim.2-29-18-178.sslip.io/spf-lookup-checker?ref=github).
+Prefer the browser? Use the [online SPF lookup checker](https://truone01.github.io/spftrim/spf-lookup-checker/?ref=github).
 
 ## Use
 
@@ -64,7 +64,7 @@ Measured with this script on 28 November 2026 (cost = 1 for the include + the lo
 | `include:_spf.google.com` | 1 |
 | `include:spf.protection.outlook.com` | 1 |
 
-Live numbers for these and more: [SPF lookup cost of common includes](https://spftrim.2-29-18-178.sslip.io/spf-lookups?ref=github).
+Live numbers for these and more: [SPF lookup cost of common includes](https://truone01.github.io/spf-lookup-check/includes/?ref=github).
 
 ## Flattening: fixing it
 
@@ -75,7 +75,7 @@ Ways to get back under 10, best first:
 
 A flattened record is a **snapshot**. When a provider changes its IP ranges, the snapshot goes stale and mail from the new IPs fails SPF. If you flatten, re-check regularly: run this script on a schedule and compare the output.
 
-If you manage **many client domains on Cloudflare**, a hosted version is in development, **SPFTrim**: it keeps each record flattened, re-checks hourly, updates Cloudflare DNS when a provider's IPs change, and keeps a rollback copy. It isn't available yet. Price and waitlist: https://spftrim.2-29-18-178.sslip.io/?ref=github
+If you manage **many client domains on Cloudflare**, a hosted version is in development, **SPFTrim**: it keeps each record flattened, re-checks hourly, updates Cloudflare DNS when a provider's IPs change, and keeps a rollback copy. It isn't available yet. Price and waitlist: https://truone01.github.io/spftrim/?ref=github
 
 ## Licence
 
